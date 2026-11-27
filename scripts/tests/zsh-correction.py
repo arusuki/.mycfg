@@ -108,6 +108,7 @@ alias mycfgone='print -r -- ALIAS_OK'
 mycfgfunction() { print -r -- FUNCTION_OK; }
 CORRECT_IGNORE='_private*'
 CORRECT_IGNORE_FILE='*.bak'
+setopt correct_all
 source "$MYCFG_CORRECTION"
 compinit() { print -u2 -- UNEXPECTED_COMPINIT; return 99; }
 source "$MYCFG_CORRECTION"
@@ -158,24 +159,16 @@ RPROMPT=''
         shell.answer("a")
         assert "COMMAND_OK" not in shell.ready()
 
-        shell.send("cat READEM.md\n")
-        shell.expect('correct "READEM.md" to "README.md"?')
-        shell.expect("[y=yes, n=no, a=abort, e=edit] ")
-        shell.answer("y")
-        output = shell.ready()
-        assert "FILE_OK" in output, output
-
-        # Enter must not accept a correction without an explicit 'y'.
+        # Enter passes filename arguments through even when a close match exists.
         shell.send("print -r -- READEM.md\n")
-        shell.expect("[y=yes, n=no, a=abort, e=edit] ")
-        shell.answer("\r")
         output = shell.ready()
-        assert "\r\nREADEM.md\r\n" in output, output
+        assert "\r\nREADEM.md\r\n" in output and "zsh: correct " not in output, output
 
-        shell.send("cat READEM.md\n")
-        shell.expect("[y=yes, n=no, a=abort, e=edit] ")
-        shell.answer("a")
-        assert "FILE_OK" not in shell.ready()
+        # A word on a continuation line can also be an argument.
+        for ending in ["\n", " \n"]:
+            shell.send("print -r -- " + "\\\n" + "mycfgdmeo" + ending)
+            output = shell.ready()
+            assert "\r\nmycfgdmeo\r\n" in output and "zsh: correct " not in output, output
 
         shell.send("cat README.md\n")
         output = shell.ready()
@@ -203,12 +196,13 @@ RPROMPT=''
             assert actual == expected, (typed, actual, expected)
             shell.ready()
 
-        # Space corrects only a unique typo and never executes the buffer.
+        # Space corrects a unique command name and leaves all arguments literal.
         for typed, expected in [
             ("mycfgdmeo ", "mycfgdemo "),
-            ("cat READEM.md ", "cat README.md "),
-            ("git statsu ", "git status "),
-            ("git --hlep ", "git --help "),
+            ("  mycfgdmeo ", "  mycfgdemo "),
+            ("cat READEM.md ", "cat READEM.md "),
+            ("git statsu ", "git statsu "),
+            ("git --hlep ", "git --hlep "),
             ("git stat ", "git stat "),  # Valid prefix is not a typo.
             ("git status  ", "git status  "),
             ("cat alphx.txt ", "cat alphx.txt "),  # Ambiguous.
@@ -235,15 +229,15 @@ RPROMPT=''
         output = shell.ready()
         assert "COMMAND_OK" in output and "zsh: correct " not in output, output
         shell.send("git statsu \x18\x02")
-        shell.expect("BUFFER<git status >")
+        shell.expect("BUFFER<git statsu >")
         shell.ready()
 
         shell.send("MYCFG_SPACE_CORRECTION=off\n")
         shell.ready()
-        shell.send("git statsu \x18\x02")
-        shell.expect("BUFFER<git statsu >")
+        shell.send("mycfgdmeo \x18\x02")
+        shell.expect("BUFFER<mycfgdmeo >")
         shell.ready()
     finally:
         shell.close()
 
-print("Zsh correction: bare-command autocorrection, argument confirmation, Tab, Space, bypass, reload and noninteractive checks passed")
+print("Zsh correction: command-name correction, literal arguments, Tab, Space, bypass, reload and noninteractive checks passed")

@@ -38,13 +38,12 @@ source "$HOME/scripts/zsh-correction.zsh"
 - **回车纠错**：如果整行只有一个无引号的命令名、没有参数，例如 `gti<Enter>`，
   先使用 Zsh 原生 `spell-word` 选择纠正结果，再直接执行，不再询问确认。
   允许命令前后有空白；已有命令、别名和函数保持原样。没有候选时按原输入执行。
-  带参数的命令仍使用 `CORRECT` / `CORRECT_ALL` 检查命令名和文件路径参数，
-  例如 `gti status`，或在存在 `README.md` 时输入 `cat READEM.md`。
-  这种情况下必须确认才采用修正：`y` 修正并执行、`n` 按原样执行（默认，直接回车也是 `n`）、
+  带参数时，`CORRECT` 只检查命令名，所有参数均按原样传递。
+  如果 zsh 询问是否修正命令名，`y` 修正并执行，`n` 按原样执行（默认，直接回车也是 `n`），
   `a` 取消、`e` 返回编辑。引号、展开、重定向和复合命令不走单命令自动纠正路径。
-- **空格自动纠错**：默认开启，在行尾按空格时使用原生 `_correct` 修正当前单词，
-  例如 `git statsu<Space>` → `git status `、`git --hlep<Space>` → `git --help `。
-  只采用唯一候选，只修改编辑区，不执行命令。已有正常补全匹配（如 `git stat`）、
+- **空格自动纠错**默认开启，只在首个无引号的命令名后按空格时检查拼写。
+  子命令、选项和文件名后的空格都按原样插入。
+  只采用唯一候选，只修改编辑区，不执行命令。已有正常补全匹配、
   多个纠错候选或没有候选时保持原样。只处理简单的无引号命令行；引号、转义、变量展开、
   管道等复合语法、行中编辑以及终端的括号粘贴均不触发空格纠错。
   支持 Emacs 和 Vi 插入模式的空格键；回车纠错另外绑定 Emacs、Vi 插入及命令模式的
@@ -53,18 +52,17 @@ source "$HOME/scripts/zsh-correction.zsh"
   例如 `git statsu<Tab>` → `git status`、`git --hlep<Tab>` → `git --help`。
   多个候选沿用现有补全菜单。子命令、选项和参数值的纠错依赖相应命令的补全定义，
   不会在回车时自动理解或修复任意参数。因此 `git statsu<Enter>` 不会触发 zsh 的
-  子命令纠错；Git 自己输出的相似命令提示与本脚本无关。请在 `statsu` 后按 Tab 或空格。
+  子命令纠错；Git 自己输出的相似命令提示与本脚本无关。需要纠错时，在 `statsu` 后按 Tab。
   有多个候选时再次按 Tab 显示菜单，用 Tab / 方向键选择；若已经按空格但未纠正，
   先退格删除刚插入的空格，再按 Tab，确保补全的仍是错误单词。
   `_correct` / `_approximate` 从较少错误开始寻找匹配，同一错误数可能有多个候选；
   空格纠错不会替你任选其中一个。
-- 创建新文件名或需要保留原始参数时，使用 `nocorrect mkdir new-name` 等临时跳过回车和空格纠错。
+- 在命令前加 `nocorrect` 可以临时跳过命令名纠错。
   现有别名（包括以 `nocorrect` 开头的别名）和其他快捷键保持原样。
   `CORRECT_IGNORE` / `CORRECT_IGNORE_FILE` 仍控制原生回车纠错，空格纠错使用补全候选。
   临时插入字面空格可按 `Ctrl+V` 后再按空格。
 
-当前会话只保留命令名的回车纠错：`unsetopt correct_all`；关闭全部回车纠错：
-`unsetopt correct correct_all`。Tab 纠错单独关闭：
+当前会话中可用 `unsetopt correct correct_all` 关闭回车纠错。Tab 纠错单独关闭：
 `zstyle ':completion:*' completer _complete _ignored`。再次加载脚本可恢复这些设置。
 空格纠错可独立关闭：`MYCFG_SPACE_CORRECTION=off`，恢复：`MYCFG_SPACE_CORRECTION=on`；
 也可在 `.zshrc` 中预先设置。空格已经改好的单词在回车时不会再次询问。

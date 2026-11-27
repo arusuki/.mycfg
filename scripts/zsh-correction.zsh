@@ -9,10 +9,10 @@ if (( ! $+functions[compdef] )); then
   compinit -i -D
 fi
 
-# Enter: native spelling prompts for lines with arguments; the widget below
-# corrects a single bare command immediately before accepting the line.
+# Enter checks command names only. The widget below corrects a bare command.
 # HASH_LIST_ALL lets correction see commands not yet used in this session.
-setopt correct correct_all hash_list_all
+setopt correct hash_list_all
+unsetopt correct_all
 SPROMPT='zsh: correct "%R" to "%r"? [y=yes, n=no, a=abort, e=edit] '
 
 # Tab: try normal completion first, then correction of the whole word, then
@@ -42,20 +42,11 @@ _mycfg_space_complete() {
 
 _mycfg_correct_space() {
   emulate -L zsh
-  local before=$BUFFER word
-  local -a line_words
-  # Limit automatic edits to simple, unquoted lines at the end of the buffer.
-  # Quoting, expansion, compound commands, and editing mid-line stay literal.
-  if [[ ${MYCFG_SPACE_CORRECTION:-on} == on && -z $RBUFFER &&
-        -n $LBUFFER && $LBUFFER != *[[:space:]] &&
-        $LBUFFER != *[^[:alnum:]_./~\ -]* ]]; then
-    line_words=(${(z)LBUFFER})
-    for word in "${line_words[@]}"; do
-      if [[ $word == nocorrect || ${aliases[$word]-} == nocorrect\ * ]]; then
-        zle .self-insert
-        return
-      fi
-    done
+  setopt extendedglob
+  local before=$BUFFER
+  # Only the first unquoted command name is eligible for Space correction.
+  if [[ ${MYCFG_SPACE_CORRECTION:-on} == on && $CONTEXT == start &&
+        -z $RBUFFER && $LBUFFER == [[:blank:]]#[[:alnum:]_./~-]## ]]; then
     zle _mycfg-space-complete
   fi
   # Completion can supply its own trailing space; do not insert a second one.
@@ -77,7 +68,7 @@ _mycfg_accept_line() {
   # Only one bare command, with optional surrounding horizontal whitespace.
   # Arguments, quotes, expansions, redirections and compound lines keep the
   # normal confirmation path. Move to the word even if the cursor is elsewhere.
-  if [[ $correction_enabled == on &&
+  if [[ $correction_enabled == on && $CONTEXT == start &&
         $BUFFER =~ '^([[:blank:]]*)([[:alnum:]_./~-]+)[[:blank:]]*$' ]]; then
     CURSOR=$(( ${#match[1]} + ${#match[2]} ))
     zle .spell-word
