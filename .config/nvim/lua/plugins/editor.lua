@@ -53,6 +53,16 @@ return {
     })
 
     vim.cmd('colorscheme github_dark')
+    local function fix_terminal_colors()
+      vim.g.terminal_color_0 = '#6e7681' -- originally #0d1117
+      vim.g.terminal_color_8 = '#8b949e' -- originally #161b22，ANSI 90m
+    end
+
+    fix_terminal_colors()
+    vim.api.nvim_create_autocmd('ColorScheme', {
+      callback = fix_terminal_colors,
+    })
+
   end,
   },
   {

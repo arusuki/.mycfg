@@ -122,8 +122,8 @@ bash ~/scripts/linux/generate-aqua.sh
 source ~/scripts/env.sh
 ```
 
-已检查当前 release 的 ELF 符号要求：x86_64 的 fd、fzf、ripgrep、tmux 以及可选 uv
-不依赖系统 glibc，均已在 glibc 2.31 上验证启动。Node.js 24.21.0 的 x86_64 构建
+x86_64 的 fd、fzf、ripgrep 和可选 uv 不依赖系统 glibc，均已在 glibc 2.31 上验证启动。
+tmux 的 Linux x86_64 和 ARM64 构建均为静态链接。Node.js 24.21.0 的 x86_64 构建
 需要 glibc >= 2.28，ARM64 的 ripgrep 15.2.0 需要 glibc >= 2.18，
 均满足本配置的最低版本要求。此检查不涵盖 Mason/npm 后续下载的工具
 及 uv 下载的 Python，也不代表对更旧内核或其他系统库的兼容保证。

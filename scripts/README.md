@@ -149,9 +149,9 @@ bash ~/scripts/linux/generate-aqua.sh
 source ~/scripts/env.sh
 ```
 
-The ELF symbol requirements of the current releases have been checked: the x86_64 builds
-of fd, fzf, ripgrep, tmux, and optional uv do not depend on the system glibc, and all have
-been verified to start on glibc 2.31. The x86_64 build of Node.js 24.21.0 requires
+The x86_64 builds of fd, fzf, ripgrep, and optional uv do not depend on the system glibc
+and have been verified to start on glibc 2.31. The tmux builds for Linux x86_64 and ARM64
+are statically linked. The x86_64 build of Node.js 24.21.0 requires
 glibc >= 2.28, and the ARM64 build of ripgrep 15.2.0 requires glibc >= 2.18. Both meet this
 configuration's minimum version requirement. These checks do not cover tools subsequently
 downloaded by Mason/npm or Python downloaded by uv, nor do they guarantee compatibility

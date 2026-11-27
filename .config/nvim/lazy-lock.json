@@ -36,7 +36,7 @@
   "render-markdown.nvim": { "branch": "main", "commit": "640a3ec6d538bad17c328be373c7cad0293d9589" },
   "scope.nvim": { "branch": "main", "commit": "228aabdb1b9cc74f0c0ccec88e79873857236e49" },
   "scratch.nvim": { "branch": "main", "commit": "01e4fa9347941f5fe6bd0ec2581ffc12d3234d66" },
-  "suggestions.nvim": { "branch": "main", "commit": "393369cee435e83ce21cfb0d350de609ccd9c785" },
+  "suggestions.nvim": { "branch": "main", "commit": "167e1361cf280d37b50f72257e22564584d59c5f" },
   "vim-fugitive": { "branch": "master", "commit": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0" },
   "vim-indent-object": { "branch": "master", "commit": "8ab36d5ec2a3a60468437a95e142ce994df598c6" },
   "vim-tmux-navigator": { "branch": "master", "commit": "e41c431a0c7b7388ae7ba341f01a0d217eb3a432" },

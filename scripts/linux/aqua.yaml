@@ -13,4 +13,4 @@ packages:
   - name: BurntSushi/ripgrep@15.2.0
   - name: neovim/neovim@v0.12.5
   - name: tree-sitter/tree-sitter@v0.27.0
-  - name: tmux/tmux-builds@v3.6a
+  - name: tmux/tmux-builds@v3.8
