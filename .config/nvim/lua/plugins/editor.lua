@@ -327,7 +327,14 @@ return {
   },
   {
     'MeanderingProgrammer/render-markdown.nvim',
-    opts = {},
+    opts = {
+      latex = {
+        enabled = true,
+        converter = { "utftex", "latex2text" },
+        inline = true,
+        block = true,
+      },
+    },
   },
   {
     'stevearc/oil.nvim',

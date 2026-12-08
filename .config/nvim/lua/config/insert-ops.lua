@@ -21,7 +21,7 @@ vim.keymap.set("c", "<M-b>", "<C-Left>", opts)
 -- Command-line <Del> deletes backwards at EOL; CTRL-D should do nothing there.
 vim.keymap.set("c", "<C-d>", function()
   return vim.fn.getcmdpos() <= #vim.fn.getcmdline() and "<Del>" or ""
-end, { expr = true, silent = true, desc = "Delete character forward" })
+end, { expr = true, desc = "Delete character forward" })
 
 vim.keymap.set("c", "<M-d>", function()
   local line = vim.fn.getcmdline()

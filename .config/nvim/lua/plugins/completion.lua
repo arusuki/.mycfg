@@ -90,7 +90,12 @@ return {
         max_visible = 3,
         max_results = 10,
       },
-      keys = {},
+      keys = {
+        next = "<Tab>",
+        previous = "<S-Tab>",
+        history_previous = { "<Up>", "<C-p>" },
+        history_next = { "<Down>", "<C-n>" },
+      },
       input = {
         rules = {
           {
